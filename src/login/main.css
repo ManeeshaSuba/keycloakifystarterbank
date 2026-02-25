@@ -1,0 +1,877 @@
+
+#login-page-background,
+body.kc-login,
+html {
+    background: #0a2540 !important;
+    min-height: 100vh;
+}
+
+/* Keycloakify body override */
+body {
+    background: #0a2540 !important;
+    font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Login Container / Card --- */
+#kc-header {
+    display: none;
+}
+
+.login-pf-page .card-pf,
+#kc-login,
+.kc-login-container {
+    border: none;
+}
+
+#kc-content-wrapper {
+    margin-top: 0;
+}
+
+/* Main login card */
+#kc-form-wrapper {
+    padding: 0;
+}
+
+.login-pf-page {
+    background: transparent !important;
+}
+
+/* Card styling via container */
+#kc-container-wrapper,
+.kc-login-container,
+div[class*="kcLoginClass"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+div[class*="kcFormCardClass"],
+.card-pf {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    padding: 40px !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* --- Bank Header / Logo --- */
+.bank-header {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.bank-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.bank-logo-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.bank-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0a2540;
+    letter-spacing: -0.5px;
+}
+
+.bank-welcome-text {
+    color: #5a6170;
+    font-size: 15px;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* --- Page Title --- */
+#kc-page-title {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #0a2540 !important;
+    text-align: center !important;
+    margin: 0 0 2px 0 !important;
+    padding: 0 !important;
+    line-height: 1.3 !important;
+}
+
+/* Hide the default Keycloak header bar (realm name) */
+div[class*="kcHeaderClass"],
+.kc-header-title {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* --- Register Page: Title first, then "* Required fields" below --- */
+div[class*="kcContentWrapperClass"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+div[class*="kcContentWrapperClass"] > .col-md-10 {
+    order: 1 !important;
+    width: 100% !important;
+}
+
+div[class*="kcContentWrapperClass"] > div.subtitle,
+div[class*="kcContentWrapperClass"] > div[class*="kcLabelWrapperClass"].subtitle {
+    order: 2 !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-bottom: 12px !important;
+}
+
+div[class*="kcContentWrapperClass"] span.subtitle {
+    font-size: 13px !important;
+    color: #5a6170 !important;
+    font-weight: 400 !important;
+}
+
+div[class*="kcContentWrapperClass"] span.required {
+    color: #dc2626 !important;
+    font-weight: 600 !important;
+    margin-right: 2px !important;
+}
+
+/* --- Form Labels --- */
+label[class*="kcLabelClass"],
+.control-label,
+#kc-form-login label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1a1a2e !important;
+    margin-bottom: 6px !important;
+    display: inline !important;
+}
+
+/* --- Label + Required Asterisk on Same Line --- */
+div[class*="kcLabelWrapperClass"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    margin-bottom: 6px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #dc2626 !important;
+}
+
+/* --- Form Inputs --- */
+input[class*="kcInputClass"],
+.form-control,
+#kc-form-login input[type="text"],
+#kc-form-login input[type="password"] {
+    width: 100% !important;
+    padding: 12px 16px !important;
+    border: 2px solid #d1d5db !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    color: #1a1a2e !important;
+    background: #f8f9fb !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+}
+
+input[class*="kcInputClass"]:focus,
+.form-control:focus,
+#kc-form-login input[type="text"]:focus,
+#kc-form-login input[type="password"]:focus {
+    border-color: #0d3b66 !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.12) !important;
+}
+
+input[class*="kcInputClass"][aria-invalid="true"],
+.form-control.is-invalid {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+/* --- Error Messages --- */
+span[class*="kcInputErrorMessageClass"],
+.kc-feedback-text,
+#input-error {
+    color: #dc2626 !important;
+    font-size: 13px !important;
+    margin-top: 6px !important;
+    display: block !important;
+}
+
+/* --- Form Groups Spacing --- */
+div[class*="kcFormGroupClass"],
+.form-group {
+    margin-bottom: 20px !important;
+}
+
+/* --- Submit Button --- */
+input#kc-login,
+input[class*="kcButtonPrimaryClass"],
+.btn-primary {
+    width: 100% !important;
+    padding: 14px 24px !important;
+    background: linear-gradient(135deg, #0d3b66 0%, #0a2540 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+    letter-spacing: 0.3px !important;
+    text-transform: none !important;
+    box-shadow: 0 4px 14px rgba(10, 37, 64, 0.35) !important;
+}
+
+input#kc-login:hover,
+input[class*="kcButtonPrimaryClass"]:hover,
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0a2540 0%, #071d30 100%) !important;
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+input#kc-login:active,
+input[class*="kcButtonPrimaryClass"]:active,
+.btn-primary:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 8px rgba(10, 37, 64, 0.3) !important;
+}
+
+input#kc-login:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* --- Remember Me & Forgot Password Row --- */
+div[class*="kcFormSettingClass"],
+.kc-form-setting {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 24px !important;
+}
+
+#kc-form-options .checkbox label {
+    font-size: 14px !important;
+    color: #5a6170 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+}
+
+#kc-form-options .checkbox input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    accent-color: #0d3b66 !important;
+    cursor: pointer !important;
+}
+
+div[class*="kcFormOptionsWrapperClass"] a,
+.kc-form-options-wrapper a {
+    color: #0d3b66 !important;
+    font-size: 14px !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    transition: color 0.2s ease !important;
+}
+
+div[class*="kcFormOptionsWrapperClass"] a:hover,
+.kc-form-options-wrapper a:hover {
+    color: #c9a84c !important;
+    text-decoration: underline !important;
+}
+
+/* --- Password Visibility Toggle --- */
+div[class*="kcInputGroup"] {
+    position: relative !important;
+}
+
+button[class*="kcFormPasswordVisibilityButtonClass"] {
+    position: absolute !important;
+    right: 12px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    color: #5a6170 !important;
+    padding: 4px !important;
+    transition: color 0.2s ease !important;
+}
+
+button[class*="kcFormPasswordVisibilityButtonClass"]:hover {
+    color: #0d3b66 !important;
+}
+
+/* --- Registration Link --- */
+#kc-registration {
+    text-align: center !important;
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid #e5e7eb !important;
+}
+
+#kc-registration span {
+    color: #5a6170 !important;
+    font-size: 14px !important;
+}
+
+#kc-registration a {
+    color: #0d3b66 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+}
+
+#kc-registration a:hover {
+    color: #c9a84c !important;
+    text-decoration: underline !important;
+}
+
+/* --- Social Provider Buttons --- */
+#kc-social-providers {
+    margin-top: 24px !important;
+}
+
+#kc-social-providers hr {
+    border: none !important;
+    border-top: 1px solid #e5e7eb !important;
+    margin: 0 0 16px 0 !important;
+}
+
+#kc-social-providers h2 {
+    text-align: center !important;
+    font-size: 13px !important;
+    color: #5a6170 !important;
+    font-weight: 500 !important;
+    margin-bottom: 16px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+ul[class*="kcFormSocialAccountListClass"] {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+a[class*="kcFormSocialAccountListButtonClass"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 12px 16px !important;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    color: #1a1a2e !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+a[class*="kcFormSocialAccountListButtonClass"]:hover {
+    border-color: #0d3b66 !important;
+    background: #f0f4f8 !important;
+    box-shadow: 0 2px 8px rgba(13, 59, 102, 0.1) !important;
+}
+
+/* --- Alert / Message Boxes --- */
+.alert,
+div[class*="kcAlertClass"] {
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    margin-bottom: 20px !important;
+    border: none !important;
+}
+
+.alert-error,
+div[class*="pf-m-danger"] {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border-left: 4px solid #dc2626 !important;
+}
+
+.alert-warning,
+div[class*="pf-m-warning"] {
+    background: #fffbeb !important;
+    color: #b45309 !important;
+    border-left: 4px solid #f59e0b !important;
+}
+
+.alert-info,
+div[class*="pf-m-info"] {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border-left: 4px solid #3b82f6 !important;
+}
+
+.alert-success,
+div[class*="pf-m-success"] {
+    background: #f0fdf4 !important;
+    color: #16a34a !important;
+    border-left: 4px solid #16a34a !important;
+}
+
+/* --- Bank Footer --- */
+.bank-footer {
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.bank-security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    background: #f0fdf4;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.bank-copyright {
+    color: #9ca3af;
+    font-size: 12px;
+    margin: 8px 0 0 0;
+}
+
+/* --- WebAuthn / Passkey Button --- */
+input#authenticateWebAuthnButton,
+input[class*="kcButtonDefaultClass"] {
+    width: 100% !important;
+    padding: 12px 24px !important;
+    background: #ffffff !important;
+    color: #0d3b66 !important;
+    border: 2px solid #0d3b66 !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+input#authenticateWebAuthnButton:hover,
+input[class*="kcButtonDefaultClass"]:hover {
+    background: #f0f4f8 !important;
+    box-shadow: 0 2px 8px rgba(13, 59, 102, 0.15) !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    div[class*="kcFormCardClass"],
+    .card-pf {
+        margin: 16px !important;
+        padding: 28px 20px !important;
+        border-radius: 12px !important;
+    }
+
+    .bank-name {
+        font-size: 20px;
+    }
+
+    .bank-logo-icon {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* --- Locale Dropdown Styling --- */
+div[class*="kcLocaleMainClass"] select,
+#kc-locale select {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+}
+
+/* --- Terms Page --- */
+#kc-terms-text {
+    padding: 20px !important;
+    background: #f8f9fb !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #1a1a2e !important;
+    margin-bottom: 24px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+}
+
+#kc-terms-text a {
+    color: #0d3b66 !important;
+    font-weight: 500 !important;
+}
+
+#kc-terms-text a:hover {
+    color: #c9a84c !important;
+}
+
+.bank-terms-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bank-terms-buttons input[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* --- Error Page --- */
+#kc-error-message {
+    text-align: center !important;
+}
+
+#kc-error-message .instruction {
+    font-size: 15px !important;
+    color: #5a6170 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 20px !important;
+    padding: 16px !important;
+    background: #fef2f2 !important;
+    border-radius: 10px !important;
+    border-left: 4px solid #dc2626 !important;
+}
+
+#kc-error-message a#backToApplication {
+    display: inline-block !important;
+    padding: 12px 28px !important;
+    background: linear-gradient(135deg, #0d3b66 0%, #0a2540 100%) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 4px 14px rgba(10, 37, 64, 0.35) !important;
+}
+
+#kc-error-message a#backToApplication:hover {
+    background: linear-gradient(135deg, #0a2540 0%, #071d30 100%) !important;
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* --- Info Node (Reset Password instructions) --- */
+#kc-info-wrapper {
+    text-align: center !important;
+    margin-top: 16px !important;
+    padding: 12px 16px !important;
+    background: #eff6ff !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    color: #1d4ed8 !important;
+    border-left: 4px solid #3b82f6 !important;
+}
+
+/* --- Error Page Actions --- */
+.bank-error-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.bank-error-actions a#backToApplication {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #0d3b66 0%, #0a2540 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(10, 37, 64, 0.35);
+}
+
+.bank-error-actions a#backToApplication:hover {
+    background: linear-gradient(135deg, #0a2540 0%, #071d30 100%);
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.5);
+    transform: translateY(-1px);
+}
+
+.bank-error-login-link {
+    color: #0d3b66;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.bank-error-login-link:hover {
+    color: #c9a84c;
+    text-decoration: underline;
+}
+
+/* --- Navigation Links (shared across pages) --- */
+.bank-navigation-links {
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.bank-navigation-links a {
+    color: #0d3b66;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.bank-navigation-links a:hover {
+    color: #c9a84c;
+    text-decoration: underline;
+}
+
+/* --- Terms Decline Notice --- */
+.bank-terms-notice {
+    text-align: center;
+    font-size: 13px;
+    color: #5a6170;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* --- Terms Agreement Checkbox --- */
+.bank-terms-agree {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.bank-terms-agree input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0d3b66;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.bank-terms-agree span {
+    line-height: 1.4;
+}
+
+/* --- Inline Terms in Registration --- */
+.bank-terms-inline {
+    padding: 16px;
+    background: #f8f9fb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1a1a2e;
+    margin-top: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* --- Terms Validation Error --- */
+.bank-terms-error {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    border-radius: 4px;
+}
+
+/* --- Info / Success Page --- */
+#kc-info-message {
+    text-align: center;
+}
+
+.bank-success-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.bank-success-icon svg {
+    background: #f0fdf4;
+    border-radius: 50%;
+    padding: 12px;
+}
+
+.bank-success-message {
+    font-size: 16px;
+    color: #1a1a2e;
+    font-weight: 500;
+    margin: 0 0 12px 0;
+    line-height: 1.5;
+}
+
+.bank-countdown {
+    font-size: 14px;
+    color: #5a6170;
+    margin: 0 0 20px 0;
+}
+
+.bank-countdown strong {
+    color: #0d3b66;
+    font-size: 16px;
+}
+
+.bank-info-actions {
+    margin-top: 16px;
+}
+
+.bank-info-actions a {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #0d3b66 0%, #0a2540 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(10, 37, 64, 0.35);
+}
+
+.bank-info-actions a:hover {
+    background: linear-gradient(135deg, #0a2540 0%, #071d30 100%);
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.5);
+    transform: translateY(-1px);
+}
+
+/* --- Welcome / Landing Page --- */
+.bank-welcome-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a2540 0%, #0d3b66 50%, #0a2540 100%);
+    padding: 20px;
+}
+
+.bank-welcome-card {
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.bank-welcome-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.bank-welcome-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0a2540;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.bank-welcome-subtitle {
+    font-size: 16px;
+    color: #5a6170;
+    margin: 0 0 32px 0;
+    line-height: 1.5;
+}
+
+.bank-welcome-login-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #0d3b66 0%, #0a2540 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 14px rgba(10, 37, 64, 0.35);
+}
+
+.bank-welcome-login-btn:hover {
+    background: linear-gradient(135deg, #0a2540 0%, #071d30 100%);
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.5);
+    transform: translateY(-1px);
+}
+
+.bank-welcome-login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(10, 37, 64, 0.3);
+}
+
+.bank-welcome-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 480px) {
+    .bank-welcome-card {
+        padding: 32px 24px;
+        border-radius: 14px;
+    }
+
+    .bank-welcome-logo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .bank-welcome-title {
+        font-size: 26px;
+    }
+
+    .bank-welcome-subtitle {
+        font-size: 14px;
+    }
+}
+
+

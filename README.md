@@ -1,58 +1,72 @@
-<p align="center">
-    <i>🚀 <a href="https://keycloakify.dev">Keycloakify</a> v11 starter 🚀</i>
-    <br/>
-    <br/>
-</p>
+ABC Bank Authentication App (Keycloakify Starter)
 
-# Quick start
+A modern, secure authentication UI for banking applications, built with Keycloakify and React. This project provides a beautiful, accessible login, registration, and required actions flow, ready to integrate with your Keycloak server.
 
-```bash
-git clone https://github.com/keycloakify/keycloakify-starter
-cd keycloakify-starter
-yarn install # Or use an other package manager, just be sure to delete the yarn.lock if you use another package manager.
-```
+Features
 
-# Testing the theme locally
+1. Custom Welcome Page for first-time visitors
+2. Modern Login & Registration with validation and error feedback
+3. Terms & Conditions acceptance during registration
+4. Support for Keycloak Required Actions (update password, accept terms, etc.)
+5. Responsive, Accessible UI styled for banking
+6. Easy Theming with CSS overrides
+7. Ready for Keycloak 26.x+
 
-[Documentation](https://docs.keycloakify.dev/testing-your-theme)
+Quick Start
 
-# How to customize the theme
+git clone https://github.com/your-org/abc-bank-auth-app.git
+cd abc-bank-auth-app
+yarn install   # or npm install
 
-[Documentation](https://docs.keycloakify.dev/css-customization)
+Local Development
 
-# Building the theme
+yarn dev
 
-You need to have [Maven](https://maven.apache.org/) installed to build the theme (Maven >= 3.1.1, Java >= 7).  
-The `mvn` command must be in the $PATH.
+Build Keycloak Theme
 
--   On macOS: `brew install maven`
--   On Debian/Ubuntu: `sudo apt-get install maven`
--   On Windows: `choco install openjdk` and `choco install maven` (Or download from [here](https://maven.apache.org/download.cgi))
-
-```bash
 npm run build-keycloak-theme
-```
 
-Note that by default Keycloakify generates multiple .jar files for different versions of Keycloak.  
-You can customize this behavior, see documentation [here](https://docs.keycloakify.dev/features/compiler-options/keycloakversiontargets).
 
-# Initializing the account theme
+Authentication Flow
 
-```bash
-npx keycloakify initialize-account-theme
-```
+1. Welcome Page → Login or Register
+2. Register → On success, redirected to Login
+3. Login → On success, routed to dashboard (handled by your app)
+4. Required Actions (if enabled): Update Password, Accept Terms, etc.
+5. Error & Info Pages for user feedback
 
-# Initializing the email theme
+Project Structure
 
-```bash
-npx keycloakify initialize-email-theme
-```
+src/
+  kc.gen.tsx           # Keycloakify auto-generated entry
+  main.tsx             # App entrypoint
+  login/
+    KcPage.tsx         # Main Keycloak page router
+    pages/
+      Welcome.tsx      # Welcome/Landing page
+      Login.tsx        # Login form
+      Register.tsx     # Registration form
+      Terms.tsx        # Terms acceptance
+      Info.tsx         # Info/success page
+      Error.tsx        # Error page
+      ...              # Other required actions
+    main.css           # Custom theme styles
+dist_keycloak/         # Built theme for Keycloak
 
-# GitHub Actions
 
-The starter comes with a generic GitHub Actions workflow that builds the theme and publishes
-the jars [as GitHub releases artifacts](https://github.com/keycloakify/keycloakify-starter/releases/tag/v10.0.0).  
-To release a new version **just update the `package.json` version and push**.
+Keycloak Integration
 
-To enable the workflow go to your fork of this repository on GitHub then navigate to:
-`Settings` > `Actions` > `Workflow permissions`, select `Read and write permissions`.
+1. Build the theme:
+npm run build-keycloak-theme
+2. Copy the contents of keycloakify-starter to your Keycloak server’s themes directory.
+3. In Keycloak Admin, set your realm’s Login Theme to keycloakify-starter.
+4. Adjust required actions and registration flow in Keycloak as needed.
+
+Customization
+
+Edit main.css for branding and style changes.
+Update React components in pages for custom logic or UI.
+
+License
+MIT
+
