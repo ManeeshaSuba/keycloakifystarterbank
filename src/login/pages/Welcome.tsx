@@ -1,4 +1,4 @@
-import abcBankLogo from "../../images/abc-bank-logo.png";
+import abcBankLogo from "../images/abc-bank-logo.png";
 
 export default function Welcome(props: { onLogin: () => void }) {
     const { onLogin } = props;

@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
 import { KcPage } from "./kc.gen";
+import "./account/main.css";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
